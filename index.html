@@ -27,15 +27,19 @@ body{background:radial-gradient(120% 90% at 50% 0%,var(--p2) 0%,var(--p1) 45%,va
 @keyframes bob{50%{transform:translateY(-10px) rotate(1.5deg)}}
 #scene.zoom{animation:zoom 1.6s ease-in forwards}
 @keyframes zoom{to{transform:scale(3.2);opacity:0}}
-#arm{transform-origin:150px 118px}
-#nick.throw #arm{animation:armT .5s ease-out forwards}
-@keyframes armT{to{transform:rotate(-55deg)}}
+#arm{transform-box:view-box;transform-origin:158px 135px}
+#nick.throw #arm{animation:armThrow .9s cubic-bezier(.22,.75,.25,1) both}
+@keyframes armThrow{0%,100%{transform:rotate(0)}22%{transform:rotate(18deg)}58%{transform:rotate(-68deg)}78%{transform:rotate(-28deg)}}
+#handCard{transition:opacity .12s}
+#nick.throw #handCard{opacity:0;transition-delay:.42s}
 
 #env{position:fixed;left:50%;top:50%;width:min(78vw,340px);aspect-ratio:1.45;z-index:6;cursor:pointer;
- transform:translate(30vw,12vh) scale(.08) rotate(-20deg);opacity:0;-webkit-tap-highlight-color:transparent}
-#env.fly{animation:fly 1.6s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes fly{0%{opacity:1;transform:translate(8vw,10vh) scale(.08) rotate(-20deg)}
- 60%{opacity:1;transform:translate(-50%,-70%) scale(.7) rotate(12deg)}
+ transform:translate(-50%,-50%) scale(.08) rotate(-20deg);opacity:0;-webkit-tap-highlight-color:transparent}
+#env.fly{animation:fly 2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(-20deg)}
+ 12%{opacity:1;transform:translate(-50%,-50%) scale(.12) rotate(-8deg)}
+ 55%{opacity:1;transform:translate(-50%,-58%) scale(.62) rotate(8deg)}
+ 82%{opacity:1;transform:translate(-50%,-47%) scale(1.04) rotate(-3deg)}
  100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
 #env.ready{opacity:1;transform:translate(-50%,-50%);animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translate(-50%,-54%) scale(1.03)}}
@@ -86,7 +90,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,var(--p2) 0%,var(--p1) 45%,va
    <circle cx="110" cy="195" r="7" fill="#f4d35e"/><circle cx="110" cy="235" r="7" fill="#f4d35e"/>
    <rect x="22" y="70" width="6" height="270" rx="3" fill="#d9b86c"/><circle cx="25" cy="64" r="12" fill="none" stroke="#f4d35e" stroke-width="5"/>
    <path d="M62 135 Q38 190 36 230" stroke="#6a3cc4" stroke-width="22" stroke-linecap="round" fill="none"/><circle cx="30" cy="236" r="10" fill="#f2c9a5"/>
-   <g id="arm"><path d="M158 135 Q176 170 160 208" stroke="#6a3cc4" stroke-width="22" stroke-linecap="round" fill="none"/><circle cx="158" cy="214" r="10" fill="#f2c9a5"/></g>
+   <g id="arm"><path d="M158 135 Q176 170 160 208" stroke="#6a3cc4" stroke-width="22" stroke-linecap="round" fill="none"/><circle cx="158" cy="214" r="10" fill="#f2c9a5"/><g id="handCard"><rect x="160" y="200" width="19" height="25" rx="2" fill="#fff" stroke="#b79cff" stroke-width="2"/><path d="M164 207h11m-11 5h9" stroke="#6a3cc4" stroke-width="1.5" stroke-linecap="round"/></g></g>
    <circle cx="110" cy="88" r="34" fill="#f2c9a5"/>
    <path d="M72 96 Q110 190 148 96 Q110 118 72 96 Z" fill="#fff"/>
    <path d="M86 84 Q110 70 134 84" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>
@@ -118,7 +122,7 @@ const $=s=>document.querySelector(s),nick=$('#nick'),scene=$('#scene'),env=$('#e
 let opened=false,hintT;
 setTimeout(()=>nick.classList.add('walk'),4600);
 setTimeout(()=>nick.classList.add('throw'),7800);
-setTimeout(()=>{env.classList.add('fly');scene.classList.add('zoom')},8200);
+setTimeout(()=>{env.classList.add('fly');scene.classList.add('zoom')},8050);
 setTimeout(()=>{env.classList.remove('fly');env.classList.add('ready');
   hintT=setTimeout(()=>{if(!opened)hint.classList.add('show')},40000)},9900);
 function openEnv(){
@@ -141,3 +145,4 @@ for(let i=0;i<110;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random
 </script>
 </body>
 </html>
+
